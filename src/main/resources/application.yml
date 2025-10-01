@@ -1,0 +1,35 @@
+# Server Properties
+server:
+  port: 8080
+spring:
+  application:
+    name: test-purchase
+  datasource:
+    jdbcUrl: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: test
+  jpa:
+    hibernate:
+      ddl-auto: create
+    database-platform: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true
+    show-sql: true
+    open-in-view: false # OSIV off
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    root: INFO
+    org:
+      springframework:
+        transaction:
+          interceptor: INFO
+        orm:
+          jpa: INFO
+  pattern:
+    level: INFO
+    console: "%clr([%d{yyyy-MM-dd HH:mm:ss.SSS}]){blue}%clr([${HOSTNAME}])[%thread][%X{uuid}][%p][%c{1}]%clr([%M:%L]) - %msg %nopex%n%ex{full}"
